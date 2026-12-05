@@ -26,28 +26,62 @@ export default function ExperiencePage({ navigate }) {
           <section aria-labelledby="roles-title">
             <h2 id="roles-title">Roles in detail</h2>
             <div className="exp-list">
-              {EXPERIENCE.map((role, index) => (
-                <article className="exp-item" key={role.id}>
-                  <div className="exp-item-index" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </div>
-                  <div className="exp-item-body">
-                    <div className="exp-item-head">
-                      <div>
-                        <p className="pd-kicker">{role.category}</p>
-                        <h3>{role.role}</h3>
-                        <b className="exp-org">{role.org}</b>
+              {EXPERIENCE.map((role, index) => {
+                const initials = role.org.split(/\s+/).map((word) => word[0]).join("").slice(0, 2);
+                const companyUrl = role.website || role.linkedin;
+
+                return (
+                  <article className="exp-item" key={role.id}>
+                    <div className="exp-item-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+                    {companyUrl ? (
+                      <a
+                        className="exp-company-logo"
+                        href={companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${role.org} website`}
+                      >
+                        <img src={role.logo} alt={`${role.org} logo`} />
+                      </a>
+                    ) : (
+                      <div className="exp-company-logo exp-company-fallback" aria-label={`${role.org} logo`}>
+                        {initials}
                       </div>
-                      <span className="exp-period">{role.period}</span>
+                    )}
+                    <div className="exp-item-body">
+                      <div className="exp-item-head">
+                        <div>
+                          <p className="pd-kicker">{role.category}</p>
+                          <h3>{role.role}</h3>
+                          <div className="exp-org-row">
+                            <b className="exp-org">{role.org}</b>
+                            <div className="exp-company-links">
+                              {role.website && (
+                                <a href={role.website} target="_blank" rel="noopener noreferrer">
+                                  Website <span aria-hidden="true">↗</span>
+                                </a>
+                              )}
+                              {role.linkedin && (
+                                <a href={role.linkedin} target="_blank" rel="noopener noreferrer">
+                                  LinkedIn <span aria-hidden="true">↗</span>
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <span className="exp-period">{role.period}</span>
+                      </div>
+                      <p className="exp-location">{role.location}</p>
+                      <p className="exp-detail">{role.detail}</p>
+                      <div className="tags">
+                        {role.focus.map((tag) => <span key={tag}>{tag}</span>)}
+                      </div>
                     </div>
-                    <p className="exp-location">{role.location}</p>
-                    <p className="exp-detail">{role.detail}</p>
-                    <div className="tags">
-                      {role.focus.map((tag) => <span key={tag}>{tag}</span>)}
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </section>
 

@@ -3,7 +3,7 @@ const SITE_NAME = "Lelisa Hailu";
 const DESCRIPTIONS = {
   home: "I am Lelisa Hailu a Full Stack Engineer | Senior Software Engineering Student @AASTU | ML Ethusiast,  building real-time products with MERN, Next.js and Go.",
   about:
-    "About Lelisa Hailu — full stack engineer in Addis Ababa working across MERN, Next.js and Go while moving into applied AI and ML.",
+    "Meet Lelisa Hailu — software engineering student and full-stack developer in Addis Ababa, building useful products across interfaces, APIs and data.",
   projects:
     "Selected work by Lelisa Hailu — real-time auction, social-impact, AI CV and learning products built end to end with React, Next.js, Node.js and Go.",
   experience:
