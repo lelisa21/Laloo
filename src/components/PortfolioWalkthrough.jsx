@@ -171,8 +171,18 @@ function makeAvatar() {
   const torso = new THREE.Group();
   torso.position.set(0, 1.43, 0);
   root.add(torso);
-  sphere(0.29, sweatshirt, torso, [0, 0.01, 0], [0.94, 1.14, 0.68], 24, 18);
-  sphere(0.245, sweatshirt, torso, [0, -0.22, 0], [1.0, 0.48, 0.76], 22, 16);
+  const torsoProfile = [
+    [0.19, -0.32], [0.23, -0.27], [0.245, -0.17], [0.27, -0.02],
+    [0.31, 0.13], [0.32, 0.24], [0.27, 0.33], [0.17, 0.4],
+    [0.1, 0.43], [0, 0.44],
+  ].map(([radius, height]) => new THREE.Vector2(radius, height));
+  mesh(
+    new THREE.LatheGeometry(torsoProfile, 32),
+    sweatshirt,
+    torso,
+    [0, 0, 0],
+    [1, 1, 0.76],
+  );
   // Crew neck and subtle ribbing.
   const collar = new THREE.Mesh(
     new THREE.TorusGeometry(0.105, 0.025, 8, 28),
@@ -182,11 +192,11 @@ function makeAvatar() {
   collar.rotation.x = Math.PI / 2;
   torso.add(collar);
   const hem = new THREE.Mesh(
-    new THREE.TorusGeometry(0.235, 0.018, 6, 32),
+    new THREE.TorusGeometry(0.22, 0.015, 6, 32),
     sweatshirtDark,
   );
-  hem.position.y = -0.29;
-  hem.scale.set(1.02, 1, 0.72);
+  hem.position.y = -0.285;
+  hem.scale.set(1, 1, 0.76);
   torso.add(hem);
   // Neck and head, with an oval face and a natural short haircut.
   capsule(0.085, 0.12, skin, root, [0, 1.78, 0]);
@@ -205,7 +215,7 @@ function makeAvatar() {
     torso,
     pelvis,
   };
-  sphere(0.205, skin, head, [0, 0, 0], [0.91, 1.13, 0.86], 28, 22);
+  sphere(0.205, skin, head, [0, 0, 0], [0.84, 1.08, 0.82], 32, 24);
   // Jaw/chin and cheek planes keep the face less toy-like.
   sphere(
     0.145,
@@ -219,9 +229,7 @@ function makeAvatar() {
   sphere(0.045, skinLight, head, [-0.17, -0.015, 0.015], [0.55, 0.85, 0.65]);
   sphere(0.045, skinLight, head, [0.17, -0.015, 0.015], [0.55, 0.85, 0.65]);
   // Close-cropped hair: low sides and a slightly fuller top/front silhouette.
-  sphere(0.205, hair, head, [0, 0.115, -0.012], [0.98, 0.62, 0.91], 26, 18);
-  sphere(0.168, hairSoft, head, [0, 0.17, 0.055], [0.98, 0.42, 0.78], 24, 14);
-  sphere(0.15, hair, head, [0, 0.105, 0.145], [0.98, 0.31, 0.42], 20, 12);
+  sphere(0.205, hair, head, [0, 0.13, -0.012], [0.94, 0.44, 0.86], 30, 20);
   // Ears.
   for (const side of [-1, 1]) {
     sphere(
@@ -242,7 +250,7 @@ function makeAvatar() {
       [0, 0, side * -0.08],
     );
     brow.scale.set(1, 1, 0.7);
-    sphere(
+    const eye = sphere(
       0.024,
       eyeWhite,
       head,
@@ -251,7 +259,7 @@ function makeAvatar() {
       14,
       10,
     );
-    sphere(
+    const pupil = sphere(
       0.011,
       iris,
       head,
@@ -260,7 +268,7 @@ function makeAvatar() {
       12,
       8,
     );
-    limbs.eyes.push(head.children[head.children.length - 1]);
+    limbs.eyes.push({ eye, pupil });
   }
   // Nose bridge and tip, small mouth line.
   capsule(0.018, 0.045, skinLight, head, [0, -0.018, 0.192], [0.12, 0, 0]);
@@ -293,12 +301,15 @@ function makeAvatar() {
     [0, 0, Math.PI / 2],
   );
   smile.scale.set(1, 0.7, 1);
+  const chin = sphere(0.066, skin, head, [0, -0.128, 0.058], [0.9, 0.42, 0.72], 18, 12);
+  chin.castShadow = false;
 
   for (const side of [-1, 1]) {
     // Arms hang naturally from the sweatshirt shoulder; elbows are separate joints.
     const arm = new THREE.Group();
     arm.position.set(side * 0.265, 1.64, 0);
     root.add(arm);
+    sphere(0.105, sweatshirt, arm, [0, -0.015, 0], [1.08, 0.9, 0.96], 18, 14);
     capsule(
       0.09,
       0.245,
@@ -321,15 +332,19 @@ function makeAvatar() {
     hand.position.set(0, -0.37, 0.015);
     elbow.add(hand);
     sphere(0.068, skin, hand, [0, -0.015, 0], [0.82, 1.08, 0.7], 16, 12);
-    for (let f = 0; f < 4; f++)
+    const fingerLengths = [0.058, 0.074, 0.068, 0.052];
+    for (let f = 0; f < fingerLengths.length; f++) {
+      const fingerX = (f - 1.5) * 0.026;
       capsule(
-        0.012,
-        0.043,
+        0.01,
+        fingerLengths[f],
         skinLight,
         hand,
-        [(f - 1.5) * 0.022, -0.055, 0.022],
-        [0.18, 0, 0],
+        [fingerX, -0.06, 0.022],
+        [0.12, 0, (f - 1.5) * 0.035],
       );
+      sphere(0.011, skinLight, hand, [fingerX, -0.091, 0.024], [0.9, 0.85, 0.8], 10, 8);
+    }
     capsule(
       0.014,
       0.04,
@@ -371,23 +386,23 @@ function makeAvatar() {
     foot.position.set(0, -0.405, -0.035);
     knee.add(foot);
     // Black low-top trainers, white midsole and dark outsole.
-    roundedBox([0.19, 0.115, 0.31], 0.045, shoe, foot, [0, -0.012, -0.075]);
-    roundedBox([0.195, 0.045, 0.32], 0.025, sole, foot, [0, -0.077, -0.075]);
+    roundedBox([0.19, 0.115, 0.31], 0.045, shoe, foot, [0, -0.012, 0.075]);
+    roundedBox([0.195, 0.045, 0.32], 0.025, sole, foot, [0, -0.077, 0.075]);
     roundedBox(
       [0.19, 0.018, 0.3],
       0.012,
       mat(0x252729, 0.8),
       foot,
-      [0, -0.105, -0.075],
+      [0, -0.105, 0.075],
     );
     // Tongue and laces.
-    roundedBox([0.095, 0.055, 0.11], 0.025, shoe, foot, [0, 0.035, -0.015]);
+    roundedBox([0.095, 0.055, 0.11], 0.025, shoe, foot, [0, 0.035, 0.015]);
     for (let lace = 0; lace < 3; lace++) {
       const line = new THREE.Mesh(
         new THREE.BoxGeometry(0.07, 0.008, 0.009),
         sole,
       );
-      line.position.set(0, 0.058, -0.045 - lace * 0.027);
+      line.position.set(0, 0.058, 0.045 + lace * 0.027);
       foot.add(line);
     }
     limbs.legs.push(leg);
@@ -612,13 +627,13 @@ function WalkScene({ onNear, onVisited, onInteract, moveTarget, resetToken }) {
       x: 0,
       z: 3.2,
       target: null,
-      yaw: Math.PI,
+      yaw: 0,
       walking: false,
       gait: 0,
       speedBlend: 0,
       greeting: 0,
     };
-    avatar.rotation.y = Math.PI;
+    avatar.rotation.y = 0;
     const keys = new Set();
     let raf = 0;
     let last = performance.now();
@@ -683,7 +698,7 @@ function WalkScene({ onNear, onVisited, onInteract, moveTarget, resetToken }) {
         dz /= len;
         player.x += dx * 2.35 * dt;
         player.z += dz * 2.35 * dt;
-        player.yaw = Math.atan2(dx, -dz);
+        player.yaw = Math.atan2(dx, dz);
       }
       player.x = THREE.MathUtils.clamp(player.x, -5.1, 5.1);
       player.z = THREE.MathUtils.clamp(player.z, -9.5, 4.2);
@@ -703,6 +718,15 @@ function WalkScene({ onNear, onVisited, onInteract, moveTarget, resetToken }) {
       const limbs = avatar.userData.limbs;
       const phase = player.gait;
       const stride = player.speedBlend;
+      player.greeting = THREE.MathUtils.damp(
+        player.greeting,
+        closestGreetingAmount(player, stations),
+        4.5,
+        dt,
+      );
+      const greeting = player.greeting;
+      const idle = 1 - stride;
+      const weightShift = Math.sin(now * 0.00115);
       const leftPhase = phase;
       const rightPhase = phase + Math.PI;
       const leftStep = Math.sin(leftPhase),
@@ -710,40 +734,53 @@ function WalkScene({ onNear, onVisited, onInteract, moveTarget, resetToken }) {
       const leftLift = Math.max(0, Math.cos(leftPhase));
       const rightLift = Math.max(0, Math.cos(rightPhase));
       // A layered, articulated gait: hips lead, knees flex, feet roll, and arms counter-swing.
-      limbs.pelvis.rotation.y = Math.sin(phase) * 0.045 * stride;
+      limbs.pelvis.rotation.y =
+        Math.sin(phase) * 0.045 * stride + weightShift * 0.014 * idle;
+      limbs.pelvis.rotation.z = weightShift * 0.01 * idle;
       limbs.legs.forEach((leg, i) => {
         const step = i === 0 ? leftStep : rightStep;
         const lift = i === 0 ? leftLift : rightLift;
+        const stanceBend =
+          Math.max(0, i === 0 ? -weightShift : weightShift) * 0.045 * idle;
         leg.rotation.x = step * 0.36 * stride;
-        leg.rotation.z = (i === 0 ? -1 : 1) * 0.012 * stride;
-        limbs.calves[i].rotation.x = lift * 0.72 * stride + 0.018;
+        leg.rotation.z =
+          (i === 0 ? -1 : 1) * (0.012 * stride + stanceBend * 0.3);
+        limbs.calves[i].rotation.x =
+          lift * 0.72 * stride + 0.018 + stanceBend;
         limbs.feet[i].rotation.x =
           -lift * 0.22 * stride + Math.max(0, -step) * 0.12 * stride;
       });
-      const greeting = closestGreetingAmount(player, stations);
       limbs.arms.forEach((arm, i) => {
         const direction = i ? -1 : 1;
         const step = i === 0 ? rightStep : leftStep;
         const waveSide = i === 1 ? 1 : 0;
         arm.rotation.x =
           step * 0.3 * stride +
-          Math.sin(now * 0.0011 + i) * 0.012 +
-          greeting * waveSide * -0.72;
+          Math.sin(now * 0.0011 + i) * 0.018 * idle -
+          greeting * waveSide * 0.78;
         arm.rotation.z =
-          direction * (0.035 + stride * 0.025) + greeting * waveSide * 0.92;
+          direction * (0.035 + stride * 0.025) +
+          weightShift * 0.018 * idle +
+          greeting * waveSide * 1.08;
         limbs.forearms[i].rotation.x =
           -0.1 -
           Math.max(0, Math.cos(phase + (i ? Math.PI : 0))) * 0.2 * stride -
-          greeting * waveSide * 1.0;
+          greeting * waveSide * 0.88;
+        limbs.forearms[i].rotation.z =
+          greeting * waveSide * Math.sin(now * 0.0045) * 0.12;
         limbs.hands[i].rotation.z =
           direction * (0.06 + Math.sin(phase + i) * 0.025 * stride) +
-          greeting * waveSide * Math.sin(now * 0.012) * 0.28;
+          greeting * waveSide * Math.sin(now * 0.005) * 0.32;
       });
       const breath = Math.sin(now * 0.00145);
       limbs.torso.rotation.z =
-        Math.sin(phase) * 0.018 * stride + breath * 0.009;
+        Math.sin(phase) * 0.018 * stride +
+        breath * 0.009 -
+        weightShift * 0.012 * idle;
       limbs.torso.rotation.x =
-        -0.025 * stride + Math.sin(phase * 2) * 0.012 * stride;
+        -0.025 * stride +
+        Math.sin(phase * 2) * 0.012 * stride +
+        greeting * Math.sin(now * 0.0018) * 0.012;
       limbs.torso.scale.y = 1 + breath * 0.006;
       // Look toward the nearby portfolio station; return to a gentle idle gaze when alone.
       let lookYaw = Math.sin(now * 0.00055) * 0.045;
@@ -760,7 +797,7 @@ function WalkScene({ onNear, onVisited, onInteract, moveTarget, resetToken }) {
       if (closestForGaze && gazeDistance < 3.1) {
         const worldYaw = Math.atan2(
           closestForGaze.x - player.x,
-          -(closestForGaze.z - player.z),
+          closestForGaze.z - player.z,
         );
         lookYaw = THREE.MathUtils.clamp(
           Math.atan2(
@@ -779,8 +816,16 @@ function WalkScene({ onNear, onVisited, onInteract, moveTarget, resetToken }) {
           Math.sin(phase * 2) * 0.012 * stride -
           limbs.head.rotation.x) *
         (1 - Math.exp(-dt * 5));
+      const blinkPhase = now % 4200;
+      const blink = blinkPhase < 140 ? Math.sin((blinkPhase / 140) * Math.PI) : 0;
+      limbs.eyes.forEach(({ eye, pupil }) => {
+        eye.scale.y = 0.72 * (1 - blink * 0.9);
+        pupil.scale.y = 1 - blink * 0.98;
+      });
       avatar.position.y =
-        Math.sin(phase * 2) * 0.018 * stride + Math.sin(now * 0.0018) * 0.008;
+        Math.sin(phase * 2) * 0.025 * stride +
+        Math.sin(now * 0.0018) * 0.008 +
+        greeting * Math.sin(now * 0.0018) * 0.012;
       // Soft shoulder and weight shifts make standing feel less like a frozen mannequin.
       limbs.arms.forEach((arm, i) => {
         if (!stride) arm.rotation.x = Math.sin(now * 0.0012 + i * 1.7) * 0.018;
@@ -847,7 +892,8 @@ function WalkScene({ onNear, onVisited, onInteract, moveTarget, resetToken }) {
     api.current.player.z = 3.2;
     api.current.player.target = null;
     api.current.player.yaw = Math.PI;
-    api.current.avatar.rotation.y = Math.PI;
+    api.current.avatar.rotation.y = 0;
+    api.current.player.yaw = 0;
     api.current.visited.clear();
   }, [resetToken]);
   return (
