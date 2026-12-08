@@ -17,7 +17,7 @@ export default function ProjectsPage({ navigate }) {
 
         <header className="inner-page-head projects-head">
           <h1>Selected work</h1>
-          <p className="lead">Live products and complete builds.</p>
+          <p className="lead">Selected products and full-stack builds.</p>
         </header>
 
         <div className="project-grid">

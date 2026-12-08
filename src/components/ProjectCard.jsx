@@ -22,11 +22,10 @@ export default function ProjectCard({ project, navigate }) {
 
       <div className="project-card-body">
         <div className="project-card-top">
-          <span className="pd-kicker">{project.code} · {project.kind}</span>
+          <span className="pd-kicker">{project.code} · {project.cardKind || project.kind}</span>
           <span className="project-card-arrow" aria-hidden="true">↗</span>
         </div>
         <h3>{project.name}</h3>
-        <p>{project.cardSummary}</p>
         <div className="tags">
           {project.cardTags.map((tag) => <span key={tag}>{tag}</span>)}
         </div>
@@ -38,7 +37,7 @@ export default function ProjectCard({ project, navigate }) {
             rel="noopener noreferrer"
             onClick={(event) => event.stopPropagation()}
           >
-            Visit {project.urlText} ↗
+            {project.linkLabel || `Visit ${project.urlText}`} ↗
           </a>
         )}
       </div>

@@ -130,9 +130,9 @@ export const BLOG_POSTS = [
     status: "Planned",
   },
   {
-    title: "From sketch to production: the Cheretanet auction platform",
+    title: "Building Cheretanet's tender and auction platform",
     excerpt:
-      "A four-stage walkthrough of layout, hierarchy, interface details and the deploy that made it real.",
+      "A look at live bidding, bilingual document workflows, access channels and procurement operations.",
     topic: "Case study",
     status: "Planned",
   },

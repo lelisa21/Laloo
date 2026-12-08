@@ -6,18 +6,22 @@ export const PROJECTS = [
     code: "PRJ-01",
     name: "Cheretanet",
     kind: "Online auction platform",
+    detailKind: "Digital procurement & auction platform",
+    cardKind: "Digital procurement & auction platform",
     role: "Designer & full-stack engineer",
     timeline: "2025 — present",
     status: "Live",
+    detailStatus: "Live in production",
     live: true,
     url: "https://cheretanet.ethiodeploy.com",
-    urlText: "cheretanet.ethiodeploy.com",
+    urlText: "Cheretanet prototype/demo",
+    linkLabel: "Visit live platform",
     summary:
-      "A real-time auction platform where local sellers run timed lots, bidders compete live, and every bid leaves a clean transaction trail.",
+      "A live procurement platform for Ethiopia with open and sealed tenders, bilingual OCR, multi-lot bidding, auditable records, and digital access.",
     cardSummary:
-      "An online auction platform with real-time bidding, search, transaction history, multi-tenancy and payments. I designed the interface, planned the architecture and shipped it to production.",
+      "Live tender and auction workflows with bilingual document processing, audit controls, Telegram access and digital payments.",
+    cardTags: ["Open & sealed bids", "Bilingual OCR", "Telegram", "Audit trail"],
     tags: ["React", "Node.js", "Socket.io", "MongoDB", "EthioDeploy"],
-    cardTags: ["React", "Node.js", "Socket.io", "MongoDB", "EthioDeploy"],
     cardArchitecture: [
       ["Client", "React + Redux"],
       ["Real-time", "Socket.io rooms"],
@@ -55,8 +59,12 @@ export const PROJECTS = [
       "Cheretanet is a multi-tenant auction product built for the local market. Sellers create a lot, set a window and let the room compete. Bidders get live price updates, a visible clock and a complete history, while the platform handles tenancy, search, payments and the transaction record behind each sale.",
     problem:
       "Auctions were being run inside social feeds and group chats. Bidders lost track of time, sellers tracked bids by hand, and there was no reliable record of who won or what was paid. The product needed to make the auction feel live and trustworthy without making the interface feel complicated.",
+    detailProblem:
+      "Paper processing raises error and loss risks; opaque bid openings invite collusion and leaks; supplier travel limits access; manual CPO holding delays refunds.",
     solution:
       "I mapped the auction flow first, designed the interface around a single lot view, and built the real-time layer around Socket.io rooms. Anti-sniping extends the clock when a bid lands in the final seconds. Each tenant gets isolated data, and every completed auction produces a transaction history entry instead of disappearing into a chat thread.",
+    detailSolution:
+      "I built a connected procurement workflow for tender discovery, bilingual document processing, open and sealed bidding, payment, and oversight across web, Telegram and offline access.",
     highlights: [
       "Real-time bidding with live price, bidder list and countdown updates",
       "Anti-sniping logic that adds six seconds to the clock after a late bid",
@@ -64,6 +72,39 @@ export const PROJECTS = [
       "Search and filtering across lots, categories and completed transactions",
       "Payment support and a permanent transaction history for every sale",
       "Responsive interface designed from the first sketch through production",
+    ],
+    detailHighlights: [
+      "Built open ascending auctions, cryptographic sealed bids and multi-lot procurement",
+      "Implemented bilingual OCR with metadata extraction and human verification",
+      "Delivered Telegram, voice-note and offline PWA access alongside audit and payment workflows",
+    ],
+    detailHighlightsTitle: "What I built",
+    detailFeaturesTitle: "Platform capabilities",
+    detailFeatures: [
+      {
+        title: "Bidding & auctions",
+        text: "Open ascending auctions with SSE, cryptographic sealed bids and timed public reveals, countdowns and bid extensions, plus multi-lot allocation and split contracts.",
+      },
+      {
+        title: "Document AI & security",
+        text: "Amharic/English OCR for scanned tenders, automatic metadata and line-item parsing, encrypted private specifications behind a paid unlock, and human verification for 100% extraction accuracy.",
+      },
+      {
+        title: "Channels & access",
+        text: "Responsive web dashboard and mobile, Telegram bot alerts and bidding, AI voice-note interpretation with confirmation, and offline PWA caching with auto-sync.",
+      },
+      {
+        title: "Audit & integrity",
+        text: "SHA-256 append-only audit chains, verifiable public bid trails, no retroactive bid edits, and public reveal events for sealed tenders.",
+      },
+      {
+        title: "Monetization & banking",
+        text: "Chapa mobile-wallet deposits, digital CPO verification, instant refunds to unsuccessful bidders, and seller/buyer fees on awarded tenders.",
+      },
+      {
+        title: "Operations & governance",
+        text: "Officer/auditor/admin roles, AI anomaly and collusion detection, an open-data API for civic oversight, and real-time command-center analytics.",
+      },
     ],
     features: [
       {
@@ -91,11 +132,40 @@ export const PROJECTS = [
       { label: "Data", value: "MongoDB per tenant" },
       { label: "Deploy", value: "EthioDeploy" },
     ],
+    detailArchitectureTitle: "System design",
+    detailArchitecture: [
+      { label: "Open auctions", value: "Server-Sent Events" },
+      { label: "Sealed tenders", value: "Encrypted bids · timed reveal" },
+      { label: "Document intake", value: "Amharic + English OCR" },
+      { label: "Access", value: "Web · Telegram · offline PWA" },
+    ],
+    detailStack: ["React", "Redux", "Node.js", "Express", "MongoDB", "SSE", "Tailwind", "EthioDeploy"],
     metrics: [
       { value: "Real-time", label: "bid sync" },
       { value: "6 s", label: "anti-snipe extension" },
       { value: "Live", label: "in production" },
     ],
+    detailMetrics: [
+      { value: "2", label: "auction formats" },
+      { value: "2", label: "OCR languages" },
+      { value: "Live", label: "production platform" },
+    ],
+    detailOutcome:
+      "Cheretanet is live in production. It brings tender discovery, document processing, bidding, payments and audit workflows into one platform.",
+    detailCommercial: [
+      { title: "Seller success fee", text: "3% of awarded contract value, charged to the seller or publisher." },
+      { title: "Buyer premium", text: "2% fee collected from the winning bidder upon award." },
+      { title: "Private documents", text: "Paid unlock for restricted tender specifications." },
+    ],
+    detailCommercialTitle: "Commercial model",
+    detailRoadmapTitle: "Future roadmap",
+    detailRoadmap: [
+      "Reverse auctions",
+      "Fayda ID verification API",
+      "Direct bank integrations",
+      "Public audit anchoring",
+    ],
+    detailLessons: [],
     outcome:
       "Cheretanet is live and used as a working auction product, not a prototype. The build covers the full flow: onboarding, listing, live bidding, winning, payment and the history that follows a sale.",
     lessons: [

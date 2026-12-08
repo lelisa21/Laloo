@@ -5,7 +5,7 @@ const DESCRIPTIONS = {
   about:
     "Meet Lelisa Hailu — software engineering student and full-stack developer in Addis Ababa, building useful products across interfaces, APIs and data.",
   projects:
-    "Selected work by Lelisa Hailu — real-time auction, social-impact, AI CV and learning products built end to end with React, Next.js, Node.js and Go.",
+    "Selected software projects by Lelisa Hailu, spanning web applications, product prototypes and full-stack engineering.",
   experience:
     "Experience of Lelisa Hailu — technical lead at GDG AASTU, Go backend intern at Gebeta Maps, and full-stack internships shipping production systems.",
   certBlogs:
@@ -71,7 +71,7 @@ export function getPageMeta(route, project) {
 
   if (route.name === "project" && project) {
     return {
-      title: `${project.name} — ${project.kind} | ${SITE_NAME}`,
+      title: `${project.name} — ${project.detailKind || project.kind} | ${SITE_NAME}`,
       description: project.summary,
       url,
       robots: "index, follow",

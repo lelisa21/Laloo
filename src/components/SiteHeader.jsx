@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 const NAV_ITEMS = [
   ["About", "/about"],
   ["Work", "/projects"],
@@ -7,6 +9,16 @@ const NAV_ITEMS = [
 ];
 
 export default function SiteHeader({ navigate, theme, onToggleTheme }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const closeOnResize = () => {
+      if (window.innerWidth > 760) setMenuOpen(false);
+    };
+    window.addEventListener("resize", closeOnResize);
+    return () => window.removeEventListener("resize", closeOnResize);
+  }, []);
+
   const follow = (to) => (event) => {
     if (
       event.metaKey ||
@@ -17,6 +29,7 @@ export default function SiteHeader({ navigate, theme, onToggleTheme }) {
     )
       return;
     event.preventDefault();
+    setMenuOpen(false);
     navigate(to);
   };
 
@@ -27,7 +40,17 @@ export default function SiteHeader({ navigate, theme, onToggleTheme }) {
           <a className="logo" href="/" onClick={follow("/")}>
             Lelisa
           </a>
-          <ul>
+          <button
+            className="nav-toggle"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span>{menuOpen ? "Close" : "Menu"}</span>
+            <i aria-hidden="true" />
+          </button>
+          <ul id="primary-navigation" data-open={menuOpen ? "true" : "false"}>
             {NAV_ITEMS.map(([label, href]) => (
               <li key={label}>
                 <a href={href} onClick={follow(href)}>
