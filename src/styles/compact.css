@@ -1,0 +1,526 @@
+/* ------------------------------------------------------------------
+   Compact editorial redesign for all routes except the landing page
+------------------------------------------------------------------- */
+.route-about header,
+.route-projects header,
+.route-project header,
+.route-experience header,
+.route-certBlogs header,
+.route-notfound header {
+  height: 64px;
+}
+.route-about header nav,
+.route-projects header nav,
+.route-project header nav,
+.route-experience header nav,
+.route-certBlogs header nav,
+.route-notfound header nav {
+  min-height: 63px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.route-about .wrap,
+.route-projects .wrap,
+.route-project .wrap,
+.route-experience .wrap,
+.route-certBlogs .wrap,
+.route-notfound .wrap {
+  width: min(1160px, calc(100% - 48px));
+}
+.projects-page,
+.project-page,
+.about-page,
+.cert-page {
+  padding: 28px 0 64px;
+}
+.pg-top,
+.about-topline {
+  min-height: 44px;
+  margin-bottom: 20px;
+  padding: 0 0 12px;
+}
+.inner-page-head {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  min-height: 0;
+  margin: 0 0 24px;
+  padding: 18px 0 22px;
+}
+.inner-page-head .pd-kicker {
+  margin-bottom: 10px;
+}
+.inner-page-head h1 {
+  font-size: clamp(44px, 6vw, 68px);
+  line-height: .96;
+}
+.inner-page-head .lead {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.project-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.project-card,
+.project-card:nth-child(3n + 1),
+.project-card:nth-child(3n + 2),
+.project-card:nth-child(3n + 3) {
+  grid-column: span 6;
+}
+.project-card:nth-child(1),
+.project-card:nth-child(4) {
+  grid-column: span 7;
+}
+.project-card:nth-child(2),
+.project-card:nth-child(3) {
+  grid-column: span 5;
+}
+.project-card-media {
+  aspect-ratio: 1.75;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.project-card-body {
+  min-height: 168px;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.project-card h3 {
+  margin-top: 8px;
+  font-size: clamp(21px, 2.2vw, 28px);
+}
+.project-card p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.project-card .tags {
+  margin-top: 10px;
+}
+.project-card-body .l {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.about-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 280px;
+  gap: 18px 44px;
+  padding: 18px 0 28px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.about-profile-copy {
+  align-self: center;
+  max-width: 650px;
+}
+.about-profile h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(48px, 7vw, 76px);
+  line-height: .94;
+}
+.about-profile-lead {
+  max-width: 54ch;
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.about-actions {
+  margin-top: 18px;
+  gap: 16px;
+}
+.about-portrait {
+  width: 280px;
+  aspect-ratio: 1.12;
+  justify-self: end;
+  border-radius: 10px;
+}
+.about-profile-facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.about-profile-facts div {
+  display: grid;
+  gap: 3px;
+  padding: 12px 16px 0 0;
+}
+.about-profile-facts div + div {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.about-profile-facts dt,
+.about-languages > span,
+.about-learning > span,
+.about-education > span {
+  color: var(--mute);
+  font: 700 9px ui-monospace, Menlo, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.about-profile-facts dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.about-toolkit,
+.about-outside {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  padding: 34px 0;
+  border-bottom: 1px solid var(--line);
+}
+.about-compact-heading h2 {
+  font-size: 28px;
+}
+.about-compact-heading .pd-kicker {
+  margin-bottom: 8px;
+}
+.about-tool-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.about-tool-group {
+  min-height: 112px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.about-tool-group h3 {
+  margin-bottom: 10px;
+}
+.about-outside-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.about-education,
+.about-learning,
+.about-languages {
+  min-height: 150px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+}
+.about-education {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  border-left: 1px solid var(--line);
+}
+.about-learning ul,
+.about-languages ul {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  border: 0;
+}
+.about-learning li,
+.about-languages li {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mute);
+  border: 0;
+  padding: 0;
+}
+.about-languages li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-page .pd-body {
+  gap: 30px;
+  margin-top: 0;
+}
+.exp-list {
+  border-top: 1px solid var(--line);
+}
+.exp-item {
+  grid-template-columns: 34px 64px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+}
+.exp-company-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+}
+.exp-item h3 {
+  font-size: 20px;
+}
+.exp-detail {
+  max-width: 72ch;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.exp-item .tags {
+  margin-top: 9px;
+}
+.exp-item .tags span {
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.recognition-strip {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.recognition-strip h2 {
+  margin-bottom: 12px;
+}
+.recognition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.recognition-grid article {
+  min-height: 88px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.recognition-grid b {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--acc);
+  font-size: 13px;
+}
+.recognition-grid span {
+  color: var(--mute);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pd-head {
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 12px 36px;
+  margin: 0 0 20px;
+  padding: 18px 0;
+}
+.pd-head h1 {
+  font-size: clamp(48px, 7vw, 78px);
+}
+.pd-summary {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.pd-meta {
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 12px;
+}
+.pd-body {
+  gap: 28px;
+  margin-top: 28px;
+}
+.pd-body h2 {
+  margin-bottom: 8px;
+  font-size: 26px;
+}
+.pd-body > section,
+.pd-body > .pd-two,
+.pd-body > .two {
+  padding-top: 14px;
+}
+.pd-features {
+  gap: 10px;
+}
+.pd-feature {
+  padding: 12px 10px 12px 0;
+}
+.pd-pager {
+  margin-top: 32px;
+  padding-top: 16px;
+}
+
+.cb-flow {
+  gap: 22px;
+}
+.cb-panel {
+  padding-top: 18px;
+}
+.cp-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.cp-card button,
+.cp-pending {
+  aspect-ratio: 1.25;
+  border-radius: 8px;
+}
+.cp-meta {
+  padding-top: 8px;
+}
+.cp-meta b {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.cp-caption {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.inner-footer {
+  padding: 34px 0 20px;
+}
+.inner-footer .wrap {
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px 34px;
+}
+.contact-heading h2 {
+  font-size: 38px;
+}
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+.contact-form label {
+  display: grid;
+  gap: 4px;
+}
+.contact-form label span {
+  color: var(--mute);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 9px 11px;
+  font: 13px/1.4 var(--b);
+  resize: vertical;
+}
+.contact-message {
+  grid-column: 1 / -1;
+}
+.contact-form .btn {
+  justify-self: start;
+  min-height: 40px;
+  border-radius: 8px;
+}
+.inner-footer-meta {
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr auto auto;
+  padding-top: 12px;
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  .route-about .wrap,
+  .route-projects .wrap,
+  .route-project .wrap,
+  .route-experience .wrap,
+  .route-certBlogs .wrap {
+    width: min(100% - 32px, 1160px);
+  }
+  .projects-page,
+  .project-page,
+  .about-page,
+  .cert-page {
+    padding: 20px 0 48px;
+  }
+  .inner-page-head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .inner-page-head h1 {
+    font-size: clamp(42px, 13vw, 62px);
+  }
+  .inner-page-head .lead {
+    border: 0;
+    padding: 0;
+  }
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-card,
+  .project-card:nth-child(1),
+  .project-card:nth-child(2),
+  .project-card:nth-child(3),
+  .project-card:nth-child(4) {
+    grid-column: 1;
+  }
+  .about-profile {
+    grid-template-columns: 1fr;
+  }
+  .about-portrait {
+    width: 100%;
+    max-width: 420px;
+    justify-self: start;
+  }
+  .about-profile-facts {
+    grid-template-columns: 1fr;
+  }
+  .about-profile-facts div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+  }
+  .about-toolkit,
+  .about-outside {
+    grid-template-columns: 1fr;
+  }
+  .about-outside-grid {
+    grid-template-columns: 1fr;
+  }
+  .cp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recognition-grid {
+    grid-template-columns: 1fr;
+  }
+  .pd-head {
+    grid-template-columns: 1fr;
+  }
+  .inner-footer .wrap {
+    grid-template-columns: 1fr;
+  }
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+  .contact-message {
+    grid-column: 1;
+  }
+  .inner-footer-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .about-tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .cp-grid {
+    grid-template-columns: 1fr;
+  }
+  .exp-item {
+    grid-template-columns: 28px 48px minmax(0, 1fr);
+  }
+  .exp-company-logo {
+    width: 48px;
+    height: 48px;
+  }
+}

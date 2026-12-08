@@ -1,0 +1,35 @@
+/* ---------------------------------------------------------------
+   Footer
+---------------------------------------------------------------- */
+footer {
+  padding: 88px 0 56px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+footer h2 {
+  max-width: 18ch;
+}
+footer .m {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--acc);
+  font: 600 clamp(20px, 3vw, 32px) var(--d);
+  letter-spacing: -0.02em;
+}
+footer .m:hover {
+  text-decoration: underline;
+}
+.soc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+}
+.soc a:hover {
+  color: var(--acc);
+}
+

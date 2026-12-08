@@ -1,0 +1,264 @@
+/* ---------------------------------------------------------------
+   Design tokens — original palette, calmer surface treatment
+---------------------------------------------------------------- */
+:root {
+  --bg: #050505;
+  --surface: #0e0e0e;
+  --ink: #f2f2f2;
+  --mute: #8a8a8a;
+  --line: #222222;
+  --acc: #ffd60a;
+  --acc-ink: #111111;
+  --b: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --d: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --stage-shadow: rgba(0, 0, 0, 0.68);
+  --stage-shadow-soft: rgba(0, 0, 0, 0.34);
+  --stage-rim: rgba(255, 255, 255, 0.14);
+  --stage-sheen: rgba(255, 255, 255, 0.09);
+  --stage-depth: #080808;
+  color-scheme: dark;
+  box-sizing: border-box;
+}
+:root[data-theme="light"] {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --ink: #111111;
+  --mute: #5e5e5e;
+  --line: #dededa;
+  --acc: #b98200;
+  --acc-ink: #111111;
+  --stage-shadow: rgba(47, 42, 31, 0.22);
+  --stage-shadow-soft: rgba(47, 42, 31, 0.11);
+  --stage-rim: rgba(255, 255, 255, 0.96);
+  --stage-sheen: rgba(255, 255, 255, 0.5);
+  --stage-depth: #e9e9e5;
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------
+   Reset and layout
+---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 var(--b);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--d);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+h1 {
+  font-size: clamp(40px, 6.4vw, 72px);
+}
+h2 {
+  font-size: clamp(28px, 3.6vw, 42px);
+}
+h3 {
+  font-size: 22px;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+button {
+  font: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.wrap {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+.section {
+  padding: 96px 0;
+  border-top: 1px solid var(--line);
+}
+.section-soft {
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+}
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 14px;
+}
+.lead {
+  max-width: 66ch;
+  color: var(--mute);
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+.pd-kicker {
+  font: 600 11px/1.3 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acc);
+  margin-bottom: 12px;
+}
+
+/* A single calm background glow, no motion */
+.aur {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.aur i {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  left: -24vmax;
+  top: -28vmax;
+  border-radius: 50%;
+  filter: blur(120px);
+  background: var(--acc);
+  opacity: 0.06;
+}
+.aur i + i {
+  left: auto;
+  top: auto;
+  right: -28vmax;
+  bottom: -32vmax;
+  opacity: 0.035;
+}
+
+/* ---------------------------------------------------------------
+   Shared controls
+---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.btn:hover {
+  border-color: var(--acc);
+  transform: translateY(-1px);
+}
+.btn.p {
+  background: var(--acc);
+  color: var(--acc-ink);
+  border-color: var(--acc);
+}
+.btn.p:hover {
+  filter: brightness(1.06);
+}
+.ar {
+  font-size: 18px;
+  line-height: 1;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tags span {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 500;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.back:hover {
+  color: var(--acc);
+}
+.pg-count {
+  font: 600 11px ui-monospace, Menlo, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acc);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 7px 13px;
+  white-space: nowrap;
+}
+.l {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--acc);
+  font-size: 14px;
+  font-weight: 600;
+}
+.l:hover {
+  text-decoration: underline;
+}
+
