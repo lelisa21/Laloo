@@ -129,7 +129,7 @@ export default function App() {
   }, [scrollToHash]);
 
   return (
-    <>
+    <div className={`app-shell route-${route.name}`}>
       <Background />
       <SiteHeader navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
       {route.name === "home" && <Home navigate={navigate} />}
@@ -141,7 +141,7 @@ export default function App() {
       {route.name === "experience" && <ExperiencePage navigate={navigate} />}
       {route.name === "certBlogs" && <CertBlogsPage navigate={navigate} />}
       {route.name === "notfound" && <NotFound navigate={navigate} />}
-      <SiteFooter />
-    </>
+      <SiteFooter inner={route.name !== "home"}/>
+    </div>
   );
 }

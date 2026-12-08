@@ -15,7 +15,11 @@ export default function CertBlogsPage({ navigate }) {
           <a className="back" href="/" onClick={follow("/")}>← Back home</a>
         </div>
 
-        <p className="pd-kicker">Blogs &amp; certifications</p>
+        <header className="inner-page-head">
+          <p className="pd-kicker">Evidence / 2024—2026</p>
+          <h1>Proof of practice.</h1>
+          <p className="lead">Credentials, events and technical work kept with their context.</p>
+        </header>
         
 
         <div className="cb-flow">

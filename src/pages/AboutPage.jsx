@@ -68,8 +68,7 @@ export default function AboutPage({ navigate }) {
             <h1 id="about-title">Curious by nature.<br /><em>Builder by practice.</em></h1>
             <p className="about-hero-lead">
               I’m Lelisa Hailu, a software engineering student and full-stack developer in Addis
-              Ababa. I like turning challenging ideas into clear, useful software—and learning
-              from every step of making it real.
+              Ababa. I build complete products across interfaces, APIs, data and deployment.
             </p>
             <div className="about-actions">
               <a className="btn p" href="/projects" onClick={follow("/projects")}>Explore my work <span className="ar" aria-hidden="true">→</span></a>

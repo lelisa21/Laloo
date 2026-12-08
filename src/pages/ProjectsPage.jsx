@@ -16,12 +16,11 @@ export default function ProjectsPage({ navigate }) {
           <span className="pg-count">{PROJECTS.length} projects</span>
         </div>
 
-        <p className="pd-kicker">Selected work</p>
-        <h1>Built end to end.</h1>
-        <p className="lead">
-          Every project has its own page with the problem, the build, the screenshots and a link to
-          the live product.
-        </p>
+        <header className="inner-page-head">
+          <p className="pd-kicker">Selected work / 2025—2026</p>
+          <h1>Built end to end.</h1>
+          <p className="lead">Live products, real constraints and complete delivery.</p>
+        </header>
 
         <div className="project-grid">
           {PROJECTS.map((project) => (

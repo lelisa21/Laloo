@@ -15,12 +15,11 @@ export default function ExperiencePage({ navigate }) {
           <span className="pg-count">Experience · {EXPERIENCE.length} roles</span>
         </div>
 
-        <p className="pd-kicker">Experience</p>
-        <h1>Shipping while leading.</h1>
-        <p className="lead">
-          Production work across navigation, retail and HR products, plus a developer community I
-          help run. Here is the fuller version of what each role actually involved.
-        </p>
+        <header className="inner-page-head experience-head">
+          <p className="pd-kicker">Experience / Background</p>
+          <h1>Shipping while leading.</h1>
+          <p className="lead">Production engineering across navigation, retail and HR products.</p>
+        </header>
 
         <div className="pd-body">
           <section aria-labelledby="roles-title">
