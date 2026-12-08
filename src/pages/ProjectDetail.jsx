@@ -43,11 +43,6 @@ export default function ProjectDetail({ projectId, navigate }) {
         <ProjectImages project={project} />
 
         <div className="pd-body">
-          <section>
-            <h2>Overview</h2>
-            <p className="lead">{project.overview}</p>
-          </section>
-
           <div className="pd-two">
             <section>
               <h2>The problem</h2>

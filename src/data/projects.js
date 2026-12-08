@@ -235,11 +235,6 @@ export const PROJECTS = [
         alt: "CV Studio cover letter builder",
         caption: "Cover letter workspace",
       },
-      {
-        src: "/projects/bikattech/cv-studio.png",
-        alt: "CV Studio by BikatTech — AI-powered CV and career platform",
-        caption: "CV Studio — write, match and export",
-      },
     ],
     overview:
       "CV Studio is the career workspace in the BikatTech ecosystem. It pairs an AI-powered CV builder with free learning paths: write in a live editor, keep drafts on the device, match the CV to a vacancy before applying, and export a print-ready document. The product and the documents both ship in English, Amharic and Afaan Oromo.",

@@ -1,4 +1,4 @@
-import { EXPERIENCE, EXPERIENCE_TAKEAWAYS, RECOGNITION } from "../data/experience";
+import { EXPERIENCE, RECOGNITION } from "../data/experience";
 
 export default function ExperiencePage({ navigate }) {
   const follow = (to) => (event) => {
@@ -16,9 +16,9 @@ export default function ExperiencePage({ navigate }) {
         </div>
 
         <header className="inner-page-head experience-head">
-          <p className="pd-kicker">Experience / Background</p>
-          <h1>Shipping while leading.</h1>
-          <p className="lead">Production engineering across navigation, retail and HR products.</p>
+          <p className="pd-kicker">Experience / {EXPERIENCE.length} roles</p>
+          <h1>Experience</h1>
+          <p className="lead">Engineering and community leadership across live products.</p>
         </header>
 
         <div className="pd-body">
@@ -73,7 +73,7 @@ export default function ExperiencePage({ navigate }) {
                         <span className="exp-period">{role.period}</span>
                       </div>
                       <p className="exp-location">{role.location}</p>
-                      <p className="exp-detail">{role.detail}</p>
+                      <p className="exp-detail">{role.short}</p>
                       <div className="tags">
                         {role.focus.map((tag) => <span key={tag}>{tag}</span>)}
                       </div>
@@ -84,26 +84,17 @@ export default function ExperiencePage({ navigate }) {
             </div>
           </section>
 
-          <div className="pd-two">
-            <section aria-labelledby="recognition-title">
-              <h2 id="recognition-title">Recognition</h2>
-              <ul className="ach">
-                {RECOGNITION.map((item) => (
-                  <li key={item.label}>
-                    <b>{item.label}</b>
-                    {item.text}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section aria-labelledby="takeaways-title">
-              <h2 id="takeaways-title">What this adds up to</h2>
-              <ul className="pd-list">
-                {EXPERIENCE_TAKEAWAYS.map(item => <li key={item}>{item}</li>)}
-              </ul>
-            </section>
-          </div>
+          <section className="recognition-strip" aria-labelledby="recognition-title">
+            <h2 id="recognition-title">Recognition</h2>
+            <div className="recognition-grid">
+              {RECOGNITION.map((item) => (
+                <article key={item.label}>
+                  <b>{item.label}</b>
+                  <span>{item.text}</span>
+                </article>
+              ))}
+            </div>
+          </section>
 
           <section aria-label="Next steps">
             <div className="cta">

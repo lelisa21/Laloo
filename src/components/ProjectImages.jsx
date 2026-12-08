@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-const MAX_IMAGES = 5;
+const MAX_IMAGES = 10;
 
 export default function ProjectImages({ project }) {
   const images = (project.images || []).filter((image) => image?.src).slice(0, MAX_IMAGES);
