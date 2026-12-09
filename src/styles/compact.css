@@ -1,20 +1,20 @@
 /* ------------------------------------------------------------------
    Compact editorial redesign for all routes except the landing page
 ------------------------------------------------------------------- */
-.route-about header,
-.route-projects header,
-.route-project header,
-.route-experience header,
-.route-certBlogs header,
-.route-notfound header {
+.route-about .site-header,
+.route-projects .site-header,
+.route-project .site-header,
+.route-experience .site-header,
+.route-certBlogs .site-header,
+.route-notfound .site-header {
   height: 64px;
 }
-.route-about header nav,
-.route-projects header nav,
-.route-project header nav,
-.route-experience header nav,
-.route-certBlogs header nav,
-.route-notfound header nav {
+.route-about .site-header nav,
+.route-projects .site-header nav,
+.route-project .site-header nav,
+.route-experience .site-header nav,
+.route-certBlogs .site-header nav,
+.route-notfound .site-header nav {
   min-height: 63px;
   max-width: 1200px;
   margin: 0 auto;
@@ -154,34 +154,6 @@
 .about-inline-link:hover,
 .about-proof-link:hover {
   color: var(--acc);
-}
-.about-section-note {
-  margin-top: 10px;
-  color: var(--mute);
-  font-size: 13px;
-  line-height: 1.6;
-  max-width: 28ch;
-}
-.about-principles-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.about-principle-card {
-  min-height: 132px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-}
-.about-principle-card h3 {
-  margin-bottom: 8px;
-  font-size: 18px;
-}
-.about-principle-card p {
-  color: var(--mute);
-  font-size: 13px;
-  line-height: 1.65;
 }
 .about-proof-link {
   display: inline-flex;
@@ -543,9 +515,6 @@
   .about-outside-grid {
     grid-template-columns: 1fr;
   }
-  .about-principles-grid {
-    grid-template-columns: 1fr;
-  }
   .cp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -586,7 +555,7 @@
 }
 
 /* Responsive navigation and in-depth project refinement */
-header nav {
+.site-header nav {
   width: 100%;
 }
 .nav-toggle {
@@ -594,27 +563,27 @@ header nav {
 }
 
 @media (max-width: 760px) {
-  .route-about header,
-  .route-projects header,
-  .route-project header,
-  .route-experience header,
-  .route-certBlogs header,
-  .route-notfound header {
+  .route-about .site-header,
+  .route-projects .site-header,
+  .route-project .site-header,
+  .route-experience .site-header,
+  .route-certBlogs .site-header,
+  .route-notfound .site-header {
     height: 58px;
   }
-  .route-about header nav,
-  .route-projects header nav,
-  .route-project header nav,
-  .route-experience header nav,
-  .route-certBlogs header nav,
-  .route-notfound header nav {
+  .route-about .site-header nav,
+  .route-projects .site-header nav,
+  .route-project .site-header nav,
+  .route-experience .site-header nav,
+  .route-certBlogs .site-header nav,
+  .route-notfound .site-header nav {
     min-height: 57px;
     padding: 0 16px;
   }
-  header nav {
+  .site-header nav {
     justify-content: space-between;
   }
-  header nav .logo {
+  .site-header nav .logo {
     font-size: 20px;
   }
   .nav-toggle {
@@ -653,8 +622,8 @@ header nav {
   .nav-toggle i::after {
     top: 4px;
   }
-  header ul,
-  header ul[data-open="false"] {
+  .site-header ul,
+  .site-header ul[data-open="false"] {
     position: absolute;
     top: 57px;
     right: 12px;
@@ -671,18 +640,18 @@ header nav {
     background: color-mix(in srgb, var(--bg) 94%, var(--surface));
     box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.75);
   }
-  header ul[data-open="true"] {
+  .site-header ul[data-open="true"] {
     display: flex;
   }
-  header ul li,
-  header ul a {
+  .site-header ul li,
+  .site-header ul a {
     width: 100%;
   }
-  header ul a {
+  .site-header ul a {
     padding: 10px 12px;
   }
-  header ul .tg,
-  header ul .nav-theme-item {
+  .site-header ul .tg,
+  .site-header ul .nav-theme-item {
     width: 100%;
     margin-top: 2px;
   }

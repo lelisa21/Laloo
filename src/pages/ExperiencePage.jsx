@@ -17,8 +17,8 @@ export default function ExperiencePage({ navigate }) {
 
         <header className="inner-page-head experience-head">
           <p className="pd-kicker">Experience</p>
-          <h1>Where I’ve built, shipped, and led.</h1>
-          <p className="lead">Hands-on engineering across product teams, a mapping platform, and developer community leadership.</p>
+          <h1>Experience</h1>
+          <p className="lead">The teams, products, and communities I’ve learned from so far.</p>
         </header>
 
         <div className="pd-body">

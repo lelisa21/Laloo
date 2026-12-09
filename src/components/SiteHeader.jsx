@@ -54,7 +54,7 @@ export default function SiteHeader({ navigate, theme, onToggleTheme, route }) {
   };
 
   return (
-    <header>
+    <header className="site-header">
       <div className="nahero">
         <nav ref={navRef}>
           <a className="logo" href="/" onClick={follow("/")} aria-label="Lelisa Hailu home">

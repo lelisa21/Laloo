@@ -18,8 +18,8 @@ export default function CertBlogsPage({ navigate }) {
 
         <header className="inner-page-head cert-head">
           <p className="pd-kicker">Credentials & writing</p>
-          <h1>Proof of learning, and notes from building.</h1>
-          <p className="lead">Certificates, programme records, and short engineering notes — the evidence behind the work and the lessons learned along the way.</p>
+          <h1>Certificates & notes</h1>
+          <p className="lead">Certificates, programme records, and a few notes from things I’ve learned while building.</p>
         </header>
 
         <div className="cb-flow">
@@ -27,7 +27,7 @@ export default function CertBlogsPage({ navigate }) {
             id="certificate-proofs"
             eyebrow="Credentials"
             title="Certificates"
-            description="Formal certificates from programmes, internships, and technical tracks."
+            description="Certificates from programmes, internships, and technical tracks."
             items={CERTIFICATE_PROOFS}
             variant="certificates"
           />
@@ -35,7 +35,7 @@ export default function CertBlogsPage({ navigate }) {
             id="other-proofs"
             eyebrow="Events & activities"
             title="Programme gallery"
-            description="Hackathons, presentations, and community activities that shaped how I build and work with others."
+            description="Hackathons, presentations, and community activities along the way."
             items={OTHER_PROOFS}
             variant="other"
           />
@@ -45,7 +45,7 @@ export default function CertBlogsPage({ navigate }) {
               <div>
                 <p className="pd-kicker">Writing</p>
                 <h2 id="writing-title">Notes & case studies</h2>
-                <p className="cp-desc">Practical notes I’m writing about product decisions, engineering trade-offs, and lessons from real projects.</p>
+                <p className="cp-desc">A few things I plan to write about what I’ve learned from real projects.</p>
               </div>
               <span className="cp-count">{BLOG_POSTS.length} planned</span>
             </div>

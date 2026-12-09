@@ -17,9 +17,9 @@ export default function ProjectsPage({ navigate }) {
         </div>
 
         <header className="inner-page-head projects-head">
-          <p className="pd-kicker">Work / {PROJECTS.length} case studies</p>
-          <h1>Selected work</h1>
-          <p className="lead">Real products and platforms I’ve designed, built, and shipped — from live procurement systems to community tools.</p>
+          <p className="pd-kicker">Selected work</p>
+          <h1>Projects</h1>
+          <p className="lead">A few products and systems I’ve built, designed, and learned from.</p>
         </header>
 
         <div className="project-grid">

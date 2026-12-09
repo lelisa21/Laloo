@@ -118,7 +118,7 @@
   }
 }
 @media (max-width: 760px) {
-  header nav {
+  .site-header nav {
     gap: 12px;
     min-height: 64px;
   }
@@ -546,7 +546,7 @@
 .arrival-contact-links { display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; }
 .walkthrough-foot button { border:0; background:transparent; color:var(--mute); font:600 8px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.1em; cursor:pointer; }
 @media(max-width:760px) { .walk-game-single .walk-scene-wrap { min-height:720px; height:78vh; max-height:900px; } .arrival-panel { top:60px; right:10px; bottom:60px; width:min(430px,calc(100% - 20px)); padding:13px; } .walk-idle-prompt { left:12px; bottom:12px; } }
-@media(max-width:540px) { .walk-game-single .walk-scene-wrap { min-height:680px; height:82vh; } .arrival-panel { top:57px; bottom:55px; } .arrival-two-col { grid-template-columns:1fr; } .arrival-about { grid-template-columns:82px 1fr; gap:9px; } .arrival-project-image { max-height:145px; } .arrival-heading h2 { font-size:22px; } }
+@media(max-width:540px) { .walk-game-single .walk-scene-wrap { min-height:680px; height:82vh; } .arrival-panel { top:57px; bottom:55px; } .arrival-two-col { grid-template-columns:1fr; } .arrival-about { grid-template-columns:82px 1fr; gap:9px; } .arrival-project-image { max-height:145px; } .arrival-heading h2 { font-size:22px; } .walk-idle-prompt { max-width:calc(100% - 156px); } }
 @media(prefers-reduced-motion:reduce) { .arrival-panel { animation:none; } }
 .arrival-image-caption { margin-top:5px; color:#8fa39a; font-size:8px; }
 .arrival-image-rail { display:flex; gap:6px; overflow:auto; padding:8px 0 2px; }

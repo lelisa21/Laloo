@@ -2,31 +2,31 @@
    Inner-page editorial system
    Landing and HeroStage styles remain separate and untouched.
 ---------------------------------------------------------------- */
-.route-about header nav,
-.route-projects header nav,
-.route-project header nav,
-.route-experience header nav,
-.route-certBlogs header nav,
-.route-notfound header nav {
+.route-about .site-header nav,
+.route-projects .site-header nav,
+.route-project .site-header nav,
+.route-experience .site-header nav,
+.route-certBlogs .site-header nav,
+.route-notfound .site-header nav {
   justify-content: space-between;
   min-height: 64px;
 }
 
-.route-about header ul,
-.route-projects header ul,
-.route-project header ul,
-.route-experience header ul,
-.route-certBlogs header ul,
-.route-notfound header ul {
+.route-about .site-header ul,
+.route-projects .site-header ul,
+.route-project .site-header ul,
+.route-experience .site-header ul,
+.route-certBlogs .site-header ul,
+.route-notfound .site-header ul {
   gap: 2px;
 }
 
-.route-about header ul a,
-.route-projects header ul a,
-.route-project header ul a,
-.route-experience header ul a,
-.route-certBlogs header ul a,
-.route-notfound header ul a {
+.route-about .site-header ul a,
+.route-projects .site-header ul a,
+.route-project .site-header ul a,
+.route-experience .site-header ul a,
+.route-certBlogs .site-header ul a,
+.route-notfound .site-header ul a {
   border-radius: 6px;
   font-size: 13px;
 }
@@ -418,12 +418,12 @@
 }
 
 @media (max-width: 760px) {
-  .route-about header ul,
-  .route-projects header ul,
-  .route-project header ul,
-  .route-experience header ul,
-  .route-certBlogs header ul,
-  .route-notfound header ul {
+  .route-about .site-header ul,
+  .route-projects .site-header ul,
+  .route-project .site-header ul,
+  .route-experience .site-header ul,
+  .route-certBlogs .site-header ul,
+  .route-notfound .site-header ul {
     flex: 1;
   }
   .route-about .wrap,

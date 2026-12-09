@@ -51,7 +51,6 @@ export default function ProjectDetail({ projectId, navigate }) {
                   {project.linkLabel || "Visit live site"} <span aria-hidden="true">↗</span>
                 </a>
               )}
-              <a className="btn" href="/#contact" onClick={follow("/#contact")}>Discuss this project</a>
             </div>
           </div>
         </header>
@@ -110,13 +109,11 @@ export default function ProjectDetail({ projectId, navigate }) {
               <div className="tags">
                 {stack.map((item) => <span key={item}>{item}</span>)}
               </div>
-              <p className="pd-stack-note">Built for a small-team workflow: clear interfaces, dependable APIs, and a stack that can be maintained after launch.</p>
             </section>
           </div>
 
           {project.detailCommercial && (
-            <section className="pd-planned">
-              <p className="pd-kicker">Planned / business model</p>
+            <section>
               <h2>{project.detailCommercialTitle || "Proposed commercial model"}</h2>
               <div className="pd-features">
                 {project.detailCommercial.map((item) => (
@@ -130,8 +127,7 @@ export default function ProjectDetail({ projectId, navigate }) {
           )}
 
           {project.detailRoadmap && (
-            <section className="pd-planned">
-              <p className="pd-kicker">Planned / next steps</p>
+            <section>
               <h2>{project.detailRoadmapTitle || "Future roadmap"}</h2>
               <ul className="pd-list">
                 {project.detailRoadmap.map((item) => <li key={item}>{item}</li>)}

@@ -16,8 +16,8 @@ export default function SiteFooter({ inner = false }) {
         <div className="wrap">
           <div className="contact-heading">
             <p className="pd-kicker">Contact</p>
-            <h2>Let’s build something useful.</h2>
-            <p className="contact-lead">Have a project, role, or collaboration in mind? Send a note and I’ll reply by email.</p>
+            <h2>Let’s talk.</h2>
+            <p className="contact-lead">If you have a project, role, or idea to build, send me a message.</p>
             <a className="contact-direct" href="mailto:lelisahailu22@gmail.com">lelisahailu22@gmail.com</a>
           </div>
           <form className="contact-form" onSubmit={sendMessage}>
@@ -57,7 +57,7 @@ export default function SiteFooter({ inner = false }) {
       <div className="wrap">
         <p className="pd-kicker">Contact</p>
         <h2>Let’s build something people use.</h2>
-        <p className="footer-lead">Open to product engineering roles, freelance work, and meaningful collaborations.</p>
+        <p className="footer-lead">If you want to build something useful, I’d be glad to hear from you.</p>
         <a className="m" href="mailto:lelisahailu22@gmail.com">
           lelisahailu22@gmail.com
         </a>
