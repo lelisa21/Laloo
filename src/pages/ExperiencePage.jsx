@@ -12,18 +12,17 @@ export default function ExperiencePage({ navigate }) {
       <div className="wrap">
         <div className="pg-top">
           <a className="back" href="/" onClick={follow("/")}>← Back home</a>
-          <span className="pg-count">Experience · {EXPERIENCE.length} roles</span>
+          <span className="pg-count">{EXPERIENCE.length} roles</span>
         </div>
 
         <header className="inner-page-head experience-head">
-          <p className="pd-kicker">Experience / {EXPERIENCE.length} roles</p>
-          <h1>Experience</h1>
-          <p className="lead">Engineering and community leadership across live products.</p>
+          <p className="pd-kicker">Experience</p>
+          <h1>Where I’ve built, shipped, and led.</h1>
+          <p className="lead">Hands-on engineering across product teams, a mapping platform, and developer community leadership.</p>
         </header>
 
         <div className="pd-body">
           <section aria-labelledby="roles-title">
-            <h2 id="roles-title">Roles in detail</h2>
             <div className="exp-list">
               {EXPERIENCE.map((role, index) => {
                 const initials = role.org.split(/\s+/).map((word) => word[0]).join("").slice(0, 2);
@@ -73,7 +72,7 @@ export default function ExperiencePage({ navigate }) {
                         <span className="exp-period">{role.period}</span>
                       </div>
                       <p className="exp-location">{role.location}</p>
-                      <p className="exp-detail">{role.short}</p>
+                      <p className="exp-detail">{role.detail || role.short}</p>
                       <div className="tags">
                         {role.focus.map((tag) => <span key={tag}>{tag}</span>)}
                       </div>
@@ -101,6 +100,7 @@ export default function ExperiencePage({ navigate }) {
               <a className="btn p" href="/projects" onClick={follow("/projects")}>
                 See the work <span className="ar" aria-hidden="true">→</span>
               </a>
+              <a className="btn" href="/cert-blogs" onClick={follow("/cert-blogs")}>View credentials</a>
               <a className="btn" href="/#contact" onClick={follow("/#contact")}>Get in touch</a>
             </div>
           </section>

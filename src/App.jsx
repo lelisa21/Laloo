@@ -35,6 +35,7 @@ function parseRoute() {
 export default function App() {
   const [route, setRoute] = useState(parseRoute);
   const pendingScrollRef = useRef("");
+  const mainRef = useRef(null);
   const [theme, setTheme] = useState(() => {
     const initial = document.documentElement.dataset.theme;
     if (initial) return initial;
@@ -107,17 +108,28 @@ export default function App() {
 
   useEffect(() => {
     const hash = pendingScrollRef.current;
-    if (!hash) return undefined;
+    if (!hash) {
+      mainRef.current?.focus({ preventScroll: true });
+      return undefined;
+    }
     pendingScrollRef.current = "";
     const frame = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => scrollToHash(hash));
+      window.requestAnimationFrame(() => {
+        scrollToHash(hash);
+        const target = document.getElementById(hash);
+        if (target && typeof target.focus === "function") {
+          target.setAttribute("tabindex", target.getAttribute("tabindex") || "-1");
+          target.focus({ preventScroll: true });
+        }
+      });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [route, scrollToHash]);
 
   useEffect(() => {
     const project = route.name === "project" ? getProject(route.id) : null;
-    applyPageMeta(getPageMeta(route, project));
+    const metaRoute = route.name === "project" && !project ? { name: "project-notfound" } : route;
+    applyPageMeta(getPageMeta(metaRoute, project));
   }, [route]);
 
   useEffect(() => {
@@ -130,17 +142,20 @@ export default function App() {
 
   return (
     <div className={`app-shell route-${route.name}`}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Background />
-      <SiteHeader navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
-      {route.name === "home" && <Home navigate={navigate} />}
-      {route.name === "about" && <AboutPage navigate={navigate} />}
-      {route.name === "projects" && <ProjectsPage navigate={navigate} />}
-      {route.name === "project" && (
-        <ProjectDetail projectId={route.id} navigate={navigate} />
-      )}
-      {route.name === "experience" && <ExperiencePage navigate={navigate} />}
-      {route.name === "certBlogs" && <CertBlogsPage navigate={navigate} />}
-      {route.name === "notfound" && <NotFound navigate={navigate} />}
+      <SiteHeader navigate={navigate} theme={theme} onToggleTheme={toggleTheme} route={route} />
+      <div id="main-content" ref={mainRef} tabIndex={-1} className="route-main">
+        {route.name === "home" && <Home navigate={navigate} />}
+        {route.name === "about" && <AboutPage navigate={navigate} />}
+        {route.name === "projects" && <ProjectsPage navigate={navigate} />}
+        {route.name === "project" && (
+          <ProjectDetail projectId={route.id} navigate={navigate} />
+        )}
+        {route.name === "experience" && <ExperiencePage navigate={navigate} />}
+        {route.name === "certBlogs" && <CertBlogsPage navigate={navigate} />}
+        {route.name === "notfound" && <NotFound navigate={navigate} />}
+      </div>
       <SiteFooter inner={route.name !== "home"}/>
     </div>
   );

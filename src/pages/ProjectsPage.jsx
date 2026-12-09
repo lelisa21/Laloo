@@ -13,11 +13,13 @@ export default function ProjectsPage({ navigate }) {
       <div className="wrap">
         <div className="pg-top">
           <a className="back" href="/" onClick={follow("/")}>← Back home</a>
+          <span className="pg-count">{PROJECTS.length} selected projects</span>
         </div>
 
         <header className="inner-page-head projects-head">
+          <p className="pd-kicker">Work / {PROJECTS.length} case studies</p>
           <h1>Selected work</h1>
-          <p className="lead">Selected products and full-stack builds.</p>
+          <p className="lead">Real products and platforms I’ve designed, built, and shipped — from live procurement systems to community tools.</p>
         </header>
 
         <div className="project-grid">

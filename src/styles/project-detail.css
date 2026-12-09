@@ -156,6 +156,19 @@
   color: var(--mute);
   font-size: 12px;
 }
+.pd-stack-note {
+  margin-top: 16px;
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 40ch;
+}
+.pd-planned {
+  padding: 18px 0 0;
+}
+.pd-overview p {
+  max-width: 72ch;
+}
 .sk2 {
   display: grid;
   gap: 10px;

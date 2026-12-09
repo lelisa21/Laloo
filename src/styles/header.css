@@ -66,6 +66,16 @@ header ul a:hover {
   color: var(--ink);
   background: var(--surface);
 }
+header ul a.nav-active,
+header ul a[aria-current="page"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--acc) 10%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 35%, var(--line));
+}
+.nav-theme-item {
+  display: flex;
+  align-items: center;
+}
 .tg {
   flex: none;
   min-height: 36px;

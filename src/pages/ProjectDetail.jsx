@@ -5,7 +5,7 @@ import NotFound from "./NotFound";
 
 export default function ProjectDetail({ projectId, navigate }) {
   const project = getProject(projectId);
-  if (!project) return <NotFound navigate={navigate} />;
+  if (!project) return <NotFound navigate={navigate} kind="project" />;
 
   const kind = project.detailKind || project.kind;
   const status = project.detailStatus || project.status;
@@ -48,9 +48,10 @@ export default function ProjectDetail({ projectId, navigate }) {
             <div className="cta">
               {project.url && (
                 <a className="btn p" href={project.url} target="_blank" rel="noopener noreferrer">
-                  {project.linkLabel || "Visit live site"} ↗
+                  {project.linkLabel || "Visit live site"} <span aria-hidden="true">↗</span>
                 </a>
               )}
+              <a className="btn" href="/#contact" onClick={follow("/#contact")}>Discuss this project</a>
             </div>
           </div>
         </header>
@@ -58,6 +59,13 @@ export default function ProjectDetail({ projectId, navigate }) {
         <ProjectImages project={project} />
 
         <div className="pd-body">
+          {project.overview && (
+            <section className="pd-overview">
+              <h2>Overview</h2>
+              <p>{project.overview}</p>
+            </section>
+          )}
+
           <div className="pd-two">
             <section>
               <h2>The problem</h2>
@@ -102,11 +110,13 @@ export default function ProjectDetail({ projectId, navigate }) {
               <div className="tags">
                 {stack.map((item) => <span key={item}>{item}</span>)}
               </div>
+              <p className="pd-stack-note">Built for a small-team workflow: clear interfaces, dependable APIs, and a stack that can be maintained after launch.</p>
             </section>
           </div>
 
           {project.detailCommercial && (
-            <section>
+            <section className="pd-planned">
+              <p className="pd-kicker">Planned / business model</p>
               <h2>{project.detailCommercialTitle || "Proposed commercial model"}</h2>
               <div className="pd-features">
                 {project.detailCommercial.map((item) => (
@@ -120,7 +130,8 @@ export default function ProjectDetail({ projectId, navigate }) {
           )}
 
           {project.detailRoadmap && (
-            <section>
+            <section className="pd-planned">
+              <p className="pd-kicker">Planned / next steps</p>
               <h2>{project.detailRoadmapTitle || "Future roadmap"}</h2>
               <ul className="pd-list">
                 {project.detailRoadmap.map((item) => <li key={item}>{item}</li>)}
@@ -148,7 +159,7 @@ export default function ProjectDetail({ projectId, navigate }) {
             )}
           </div>
 
-          <Certifications items={project.certifications} />
+          <Certifications items={project.certifications} title="Related credentials" kicker="Credentials" />
         </div>
 
         <nav className="pd-pager" aria-label="Project navigation">

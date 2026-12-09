@@ -1,16 +1,16 @@
 const SITE_NAME = "Lelisa Hailu";
 
 const DESCRIPTIONS = {
-  home: "I am Lelisa Hailu a Full Stack Engineer | Senior Software Engineering Student @AASTU | ML Ethusiast,  building real-time products with MERN, Next.js and Go.",
+  home: "Lelisa Hailu is a full-stack engineer and software engineering student at AASTU, building real-time products with React, Next.js, Node.js, and Go.",
   about:
-    "Meet Lelisa Hailu — software engineering student and full-stack developer in Addis Ababa, building useful products across interfaces, APIs and data.",
+    "Meet Lelisa Hailu — a software engineering student and full-stack developer in Addis Ababa, building useful products across interfaces, APIs, and data.",
   projects:
-    "Selected software projects by Lelisa Hailu, spanning web applications, product prototypes and full-stack engineering.",
+    "Selected software projects by Lelisa Hailu, including live products, platforms, and full-stack case studies.",
   experience:
-    "Experience of Lelisa Hailu — technical lead at GDG AASTU, Go backend intern at Gebeta Maps, and full-stack internships shipping production systems.",
+    "Experience of Lelisa Hailu — technical lead at GDG AASTU, backend intern at Gebeta Maps, and full-stack internships shipping production systems.",
   certBlogs:
-    "Certifications and writing by Lelisa Hailu — ALX, Coursera, GDG AASTU and FreeCodeCamp credentials, plus planned engineering notes.",
-  notfound: "The requested page or project could not be found.",
+    "Certifications, programme proof, and writing by Lelisa Hailu — including ALX, Coursera, GDG AASTU, and project-based learning notes.",
+  notfound: "The page you requested could not be found.",
 };
 
 function absoluteUrl(path) {
@@ -98,10 +98,19 @@ export function getPageMeta(route, project) {
 
   if (route.name === "certBlogs") {
     return {
-      title: `Blogs & Certifications — ${SITE_NAME}`,
+      title: `Certificates & Writing — ${SITE_NAME}`,
       description: DESCRIPTIONS.certBlogs,
       url,
       robots: "index, follow",
+    };
+  }
+
+  if (route.name === "project-notfound") {
+    return {
+      title: `Project not found — ${SITE_NAME}`,
+      description: "The project case study you requested could not be found.",
+      url,
+      robots: "noindex, nofollow",
     };
   }
 

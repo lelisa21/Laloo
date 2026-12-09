@@ -1,19 +1,19 @@
 import { useId, useState } from "react";
 
-export default function Certifications({ items }) {
+export default function Certifications({ items, title = "Certifications", kicker = "Credentials" }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
   if (!items?.length) return null;
 
   return (
-    <section className="pd-certs" aria-labelledby="certs-title">
+    <section className="pd-certs" aria-labelledby={panelId + "-title"}>
       <div className="pd-certs-head">
         <div>
-          <p className="pd-kicker">Credentials</p>
-          <h2 id="certs-title">Certifications</h2>
+          <p className="pd-kicker">{kicker}</p>
+          <h2 id={panelId + "-title"}>{title}</h2>
         </div>
-        <span className="pd-certs-count">{items.length} earned</span>
+        <span className="pd-certs-count">{items.length} items</span>
       </div>
 
       <button
@@ -23,7 +23,7 @@ export default function Certifications({ items }) {
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <span>{open ? "Hide certifications" : `Show all ${items.length} certifications`}</span>
+        <span>{open ? `Hide ${title.toLowerCase()}` : `Show ${items.length} ${title.toLowerCase()}`}</span>
         <span className="pd-certs-chev" aria-hidden="true">
           {open ? "−" : "+"}
         </span>
