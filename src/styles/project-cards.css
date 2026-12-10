@@ -1,0 +1,354 @@
+/* ---------------------------------------------------------------
+   Project cards and grids
+---------------------------------------------------------------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  margin-top: 32px;
+}
+.project-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 96%, var(--acc)), var(--surface) 52%);
+  overflow: hidden;
+  box-shadow: 0 12px 35px -28px var(--stage-shadow);
+  transition:
+    border-color 0.25s,
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.project-card:hover {
+  border-color: color-mix(in srgb, var(--acc) 65%, var(--line));
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px -30px var(--stage-shadow);
+}
+.project-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.project-card-link:focus-visible {
+  border-radius: 14px;
+  outline-offset: -5px;
+}
+.project-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 82% 10%, color-mix(in srgb, var(--acc) 12%, transparent), transparent 40%),
+    color-mix(in srgb, var(--bg) 70%, var(--surface));
+}
+.project-card-media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 62%, rgba(5, 5, 5, 0.22));
+  content: "";
+  pointer-events: none;
+}
+.project-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.35s;
+}
+.project-card:hover .project-card-media img {
+  transform: scale(1.035);
+  filter: saturate(1.08);
+}
+.project-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  z-index: 3;
+  padding: clamp(20px, 2.5vw, 28px);
+  pointer-events: none;
+}
+.project-card-body .l,
+.project-card-body a {
+  pointer-events: auto;
+}
+.project-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.project-card-top .pd-kicker {
+  min-width: 0;
+  margin: 0;
+  font-size: 10px;
+}
+.project-card-status {
+  flex: none;
+  color: var(--mute);
+  font: 600 10px ui-monospace, Menlo, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.project-card-summary {
+  margin-top: 10px;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+.project-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+  color: var(--mute);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.project-card-meta span {
+  position: relative;
+}
+.project-card-meta span + span::before {
+  content: "·";
+  margin-right: 14px;
+  color: var(--acc);
+}
+.project-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.project-card-cta {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.project-card:hover .project-card-cta {
+  color: var(--acc);
+}
+.project-card h3 {
+  margin-top: 15px;
+  font-size: clamp(23px, 2.4vw, 29px);
+  letter-spacing: -0.045em;
+}
+.project-card p {
+  margin-top: 9px;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 70ch;
+}
+.project-card .tags {
+  gap: 7px;
+  margin-top: 16px;
+}
+.project-card .tags span {
+  padding: 5px 10px;
+  border-color: color-mix(in srgb, var(--line) 75%, var(--acc));
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  font-size: 11px;
+}
+.project-card-body .l {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--acc) 38%, var(--line));
+  border-radius: 999px;
+  color: var(--acc);
+  font-size: 11px;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.project-card-body .l:hover {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: var(--acc-ink);
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card-media img,
+  .project-card-arrow {
+    transition: none;
+  }
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Experience
+---------------------------------------------------------------- */
+.exp-preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+.exp-preview-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.exp-preview-card .pd-kicker {
+  margin-bottom: 10px;
+  font-size: 10px;
+}
+.exp-preview-card h3 {
+  font-size: 19px;
+  line-height: 1.2;
+}
+.exp-preview-card b {
+  margin-top: 4px;
+  color: var(--acc);
+  font-size: 13px;
+}
+.exp-preview-card p {
+  margin-top: 12px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.exp-preview-period {
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--mute);
+  font: 600 10px ui-monospace, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.exp-list {
+  display: grid;
+  gap: 14px;
+}
+.exp-item {
+  display: grid;
+  grid-template-columns: 42px 62px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.exp-company-logo {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  overflow: hidden;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .2s, transform .2s;
+}
+.exp-company-logo[href]:hover {
+  border-color: var(--acc);
+  transform: translateY(-2px);
+}
+.exp-company-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.exp-company-fallback {
+  background: color-mix(in srgb, var(--acc) 10%, var(--surface));
+  color: var(--acc);
+  font: 700 16px var(--d);
+}
+.exp-item-body {
+  min-width: 0;
+}
+.exp-item-index {
+  padding-top: 4px;
+  color: var(--acc);
+  font: 600 11px ui-monospace, Menlo, monospace;
+  letter-spacing: 0.1em;
+}
+.exp-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.exp-item-head .pd-kicker {
+  margin-bottom: 8px;
+  font-size: 10px;
+}
+.exp-item h3 {
+  font-size: clamp(21px, 2.3vw, 26px);
+}
+.exp-org {
+  display: block;
+  color: var(--acc);
+  font-size: 14px;
+}
+.exp-org-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 7px;
+}
+.exp-company-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.exp-company-links a {
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 600;
+  transition: color .2s;
+}
+.exp-company-links a:hover {
+  color: var(--acc);
+}
+.exp-period {
+  flex: none;
+  padding-top: 4px;
+  color: var(--mute);
+  font: 600 10px ui-monospace, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.exp-location {
+  margin-top: 10px;
+  color: var(--mute);
+  font: 600 11px ui-monospace, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.exp-detail {
+  margin-top: 14px;
+  color: var(--mute);
+  max-width: 76ch;
+}
+.exp-item .tags {
+  margin-top: 16px;
+}
+

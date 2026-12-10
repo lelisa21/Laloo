@@ -1,0 +1,96 @@
+/* ---------------------------------------------------------------
+   Header
+---------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(16px);
+}
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
+}
+.logo {
+  font: 800 22px var(--d);
+  letter-spacing: -0.04em;
+  flex: none;
+}
+.logo i {
+  color: var(--acc);
+  font-style: normal;
+}
+
+/* 2. Add justify-content: space-between and width: 100% to header nav */
+.site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around; /* Pushes .logo left and ul right */
+  width: 100%;
+  gap: 24px;
+  min-height: 72px;
+}
+
+/* 3. Remove flex: 1 from .site-header ul so it only takes the width of its links */
+.site-header ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  /* flex: 1;  <-- REMOVE THIS LINE */
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header ul::-webkit-scrollbar {
+  display: none;
+}
+.site-header ul a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
+}
+.site-header ul a:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+.site-header ul a.nav-active,
+.site-header ul a[aria-current="page"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--acc) 10%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 35%, var(--line));
+}
+.nav-theme-item {
+  display: flex;
+  align-items: center;
+}
+.tg {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tg:hover {
+  border-color: var(--acc);
+}
+
+
+

@@ -1,0 +1,69 @@
+/* ---------------------------------------------------------------
+   Footer
+---------------------------------------------------------------- */
+footer {
+  padding: 88px 0 56px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+footer h2 {
+  max-width: 18ch;
+}
+.footer-lead,
+.contact-lead {
+  max-width: 56ch;
+  margin-top: 14px;
+  color: var(--mute);
+  font-size: 15px;
+}
+footer .m {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--acc);
+  font: 600 clamp(20px, 3vw, 32px) var(--d);
+  letter-spacing: -0.02em;
+}
+footer .m:hover {
+  text-decoration: underline;
+}
+.soc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+}
+.soc a:hover {
+  color: var(--acc);
+}
+.contact-direct {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--acc);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contact-form-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.contact-note {
+  color: var(--mute);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.inner-footer-phone {
+  color: var(--mute);
+}
+.inner-footer-phone:hover {
+  color: var(--acc);
+}
+
