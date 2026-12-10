@@ -181,7 +181,7 @@
   }
   .projects-page,
   .project-page {
-    padding: 40px 0 72px;
+    padding: 20px 0 32px;
   }
   .project-grid {
     grid-template-columns: 1fr;

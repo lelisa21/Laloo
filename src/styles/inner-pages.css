@@ -36,7 +36,7 @@
 .about-page,
 .cert-page {
   --inner-gutter: clamp(28px, 5vw, 72px);
-  padding: 48px 0 88px;
+  padding: 18px 0 18px;
 }
 
 .route-projects .wrap,

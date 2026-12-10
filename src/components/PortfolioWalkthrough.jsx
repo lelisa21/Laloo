@@ -118,7 +118,7 @@ export default function PortfolioWalkthrough({ navigate }) {
           <div>
             <h1 id="walkthrough-title">Walk through <em>what I build.</em></h1>
             <p className="walkthrough-copy">
-              This is more than a page. Explore a small world built around my real projects,
+              Explore a small world built around my real projects,
               engineering decisions, experience and the person behind the work. Reach a
               destination to uncover its story.
             </p>
