@@ -20,7 +20,7 @@
   flex: none;
   padding: 0 0 7px;
   color: var(--mute);
-  font: 600 8px/1.4 ui-monospace, Menlo, monospace;
+  font: 700 12px/1.4 ui-monospace, Menlo, monospace;
   letter-spacing: .12em;
 }
 .walkthrough-live {
